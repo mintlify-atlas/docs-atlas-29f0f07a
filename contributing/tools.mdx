@@ -1,0 +1,288 @@
+---
+title: "Contributor tools"
+description: "Python utilities for capturing, resizing, and generating PS2 cover art."
+---
+
+The repository includes four Python tools under `tools/`. Each one automates a specific part of the cover contribution workflow — from capturing images off the clipboard to generating 3D box art.
+
+## Requirements
+
+All tools require Python 3.8 or later. Install dependencies for the tools you plan to use:
+
+<CodeGroup>
+
+```bash save_cover.py
+pip install pillow
+# tkinter is bundled with most Python installations
+```
+
+```bash update_stats.py
+pip install pyyaml
+```
+
+```bash update_cover_size.py
+pip install pillow
+```
+
+```bash generic_3d_cover/main.py
+pip install opencv-python pillow pyyaml numpy
+```
+
+</CodeGroup>
+
+---
+
+## save_cover.py
+
+Monitors your clipboard for images and saves them as correctly-sized covers with the right filename — no manual resizing or renaming needed.
+
+**Run:**
+
+```bash
+python tools/save_cover.py
+```
+
+### How it works
+
+1. The tool polls the clipboard every 500 ms waiting for an image.
+2. When an image is detected, it prints `Image detected in the clipboard.` and starts waiting for text to be copied.
+3. When you copy a string that contains a hyphen (`-`) — matching the serial format like `SLUS-20062` — the tool treats it as the filename.
+4. The image is converted to RGB, resized to 512×736 pixels using Lanczos resampling, and saved as a JPEG at quality 95.
+5. The file is written to `covers/default/<serial>.jpg`.
+
+**Workflow:** open a browser, copy a cover image, switch to your serial reference, copy the serial — the file is saved automatically. Repeat for each cover.
+
+Press `Ctrl+C` to exit.
+
+### Key constants
+
+```python
+SAVE_SIZE = (512, 736)
+SAVE_DIR = SCRIPT_DIR.parent / "covers" / "default"
+```
+
+### Save logic
+
+```python
+img_converted = img.convert("RGB")
+img_resized = img_converted.resize(SAVE_SIZE, Image.LANCZOS)
+img_resized.save(out_path, format="JPEG", quality=95)
+```
+
+### Serial detection
+
+The tool accepts any clipboard text that contains a hyphen after whitespace is stripped. It sanitizes the result, removing any characters that are not alphanumeric, spaces, hyphens, or underscores:
+
+```python
+def sanitize_name(name: str) -> str:
+    name = os.path.basename(name).strip()
+    if name.lower().endswith(".jpg") or name.lower().endswith(".jpeg"):
+        name = ".".join(name.split(".")[:-1])
+    return "".join(c if c.isalnum() or c in (" ", "-", "_") else "_" for c in name).strip() or "cover"
+```
+
+---
+
+## update_stats.py
+
+Reads `tools/GameIndex.yaml` (PCSX2's game database) and the `covers/default/` directory to compute per-prefix coverage statistics. Also writes `missing_covers.txt`.
+
+**Run:**
+
+```bash
+python tools/update_stats.py
+```
+
+### How it works
+
+1. Loads game entries from `tools/GameIndex.yaml`. Each entry has a serial (e.g. `SLUS-20062`) and a name.
+2. Groups serials by their prefix (`SLUS`, `SLES`, `SLPM`, etc.).
+3. Scans `covers/default/` and checks which expected serials have a matching file.
+4. Prints a Markdown stats table to stdout — copy this into `README.md` to update the public stats.
+5. Writes every serial that has no cover to `missing_covers.txt`, one per line in the format `SERIAL  ---  Game Name`.
+
+### Output format
+
+```text
+| Serial |  Available/Total |  Percentage  |
+| ------ |  --------------- |  ----------  |
+| SLES | 2920/3073 | 95.02% |
+| SLPM | 2716/3327 | 81.64% |
+| SLUS | 1737/1941 | 89.49% |
+```
+
+### Key functions
+
+```python
+def collect_expected_codes(gamedb):
+    by_prefix = defaultdict(set)
+    for game in gamedb:
+        for code in game.get('codes', []):
+            if not code:
+                continue
+            code = code.strip()
+            m = re.match(r'^([A-Za-z0-9]+)-', code)
+            if m:
+                prefix = m.group(1).upper()
+            else:
+                prefix = code.upper()
+            by_prefix[prefix].add(code.upper())
+    return by_prefix
+```
+
+```python
+def format_percent(available: int, total: int) -> str:
+    if total == 0:
+        return "0.00%"
+    return f"{available/total*100:.2f}%"
+```
+
+Missing covers are written like this:
+
+```python
+for code, name in missing_entries:
+    mf.write(f"{code}  ---  {name}\n")
+```
+
+<Note>
+Run this tool after adding new covers and copy its stdout table into `README.md` to keep the public stats current.
+</Note>
+
+---
+
+## update_cover_size.py
+
+Scans `covers/default/` for any image that is not exactly 512×736 pixels and resizes it to the correct dimensions using `ImageOps.fit()`.
+
+**Run:**
+
+```bash
+python tools/update_cover_size.py
+```
+
+### How it works
+
+1. Iterates over all files in `covers/default/`.
+2. Opens each image and checks its size against `TARGET_SIZE = (512, 736)`.
+3. If `IGNORE_LOWER_RESOLUTION = True` (the default), images that are smaller than the target in either dimension are skipped — they would lose quality if upscaled.
+4. Lists all non-conforming files and prompts you to confirm before making any changes.
+5. Uses `ImageOps.fit()` with center cropping to resize each file in-place. JPEG files are saved at quality 95.
+
+### Key constants
+
+```python
+TARGET_SIZE = (512, 736)
+IGNORE_LOWER_RESOLUTION = True
+```
+
+### Resize logic
+
+```python
+img = ImageOps.exif_transpose(img)
+
+if img.size != tuple(target_size):
+    new = ImageOps.fit(img, target_size, method=resample, centering=(0.5, 0.5))
+```
+
+For JPEG output:
+
+```python
+save_kwargs.update({"quality": 95, "optimize": True, "subsampling": 0})
+```
+
+<Note>
+`ImageOps.fit()` crops from the center to maintain aspect ratio. If the original image has significantly different proportions, some edge content will be cropped. Review the list of affected files before confirming.
+</Note>
+
+---
+
+## generic_3d_cover/main.py
+
+Generates 3D box art from flat 2D default covers by warping them onto a PS2 box template using a perspective transform. Renders the game title and serial onto the spine.
+
+**Run:**
+
+```bash
+python tools/generic_3d_cover/main.py
+```
+
+### Requirements
+
+In addition to Python packages, this tool needs two font files present on the system:
+
+| Font file | Purpose |
+| --------- | ------- |
+| `YuGothB.ttc` | Spine text for Japanese and Latin titles |
+| `malgun.ttf` | Spine text for Korean titles |
+
+These are system fonts — `YuGothB.ttc` ships with Windows; `malgun.ttf` is the Malgun Gothic font also from Windows. On Linux, install them manually or substitute compatible fonts.
+
+### How it works
+
+1. Loads `tools/GameIndex.yaml` to map serials to game names and regions.
+2. Scans `covers/default/` for all available 2D covers.
+3. Skips serials that already have a file in `covers/3d/`.
+4. For each remaining cover, calls `render_3d_cover()`:
+   - Reads the PS2 box template (`ps2-template.png`).
+   - Applies a perspective warp (4× supersampled) to map the flat cover onto the front face of the box.
+   - Renders the game title onto the spine, auto-sizing the font down until it fits.
+   - Renders the serial below the title on the spine, split across two lines at the hyphen.
+5. Saves the result as a PNG with alpha channel to `tools/generic_3d_cover/generic_3d_cover/<serial>.png`.
+6. Writes `tools/generic_3d_cover/generic_3d_cover/generic_3d_cover_list.txt` with the list of newly generated serials.
+
+### Perspective transform
+
+The cover is warped onto the front face using these destination points (pixels on the template):
+
+```python
+pts_cover = np.array([
+    [47, 27],
+    [543, 73],
+    [543, 832],
+    [47, 857],
+], dtype=np.float32)
+```
+
+The warp uses 4× supersampling to reduce aliasing before downscaling to final resolution:
+
+```python
+SCALE = 4
+pts_cover_2x = pts_cover * SCALE
+M_2x = cv2.getPerspectiveTransform(pts_origen, pts_cover_2x)
+warp_2x = cv2.warpPerspective(cover_2d, M_2x, (W_out * SCALE, H_out * SCALE),
+                               flags=cv2.INTER_LANCZOS4)
+```
+
+### Spine rendering
+
+The spine destination points on the template:
+
+```python
+pts_spine = np.array([
+    [7, 254],
+    [39, 254],
+    [39, 858],
+    [8, 848],
+], dtype=np.float32)
+```
+
+Font selection is automatic — Korean characters trigger `malgun.ttf`:
+
+```python
+def pick_font(text, default_font, korean_font):
+    for ch in text:
+        cp = ord(ch)
+        if (0xAC00 <= cp <= 0xD7A3 or
+                0x1100 <= cp <= 0x11FF or
+                0x3130 <= cp <= 0x318F):
+            return korean_font
+    return default_font
+```
+
+### Output
+
+Each generated cover is a PNG with a transparent alpha channel (RGBA). The template source is credited to the [LaunchBox forums PS2 3D box template](https://forums.launchbox-app.com/files/file/5484-sony-ps2-3d-box-template-ntsc/).
+
+<Note>
+This tool is still a work in progress. Automatic crop area calculation for the perspective transform is not yet fully implemented — results may need manual review for covers with unusual artwork proportions.
+</Note>

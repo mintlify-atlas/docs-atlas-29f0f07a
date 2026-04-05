@@ -1,0 +1,106 @@
+---
+title: "Contributing guidelines"
+description: "How to contribute cover art to the PS2 Covers collection."
+---
+
+Contributions are welcome and encouraged. The most impactful thing you can do is submit a missing cover, replace a low-quality scan, or add a 3D render for a title that doesn't have one yet.
+
+## What you can contribute
+
+- **New default covers** — JPEG cover art for games not yet in the collection
+- **Higher-quality replacements** — Better scans or renders for existing covers that are blurry, stretched, or watermarked
+- **3D covers** — Rendered perspective box art for titles that only have a flat 2D cover
+
+## Cover requirements
+
+All submitted covers must meet the following standards before they will be accepted.
+
+### Default covers (2D)
+
+| Property | Requirement |
+| -------- | ----------- |
+| Format | JPEG (`.jpg`) |
+| Dimensions | Exactly 512×736 pixels |
+| Color mode | RGB |
+| Quality | High quality, no visible compression artifacts |
+| Content | Clean scan or render — no watermarks, no borders added by a scanner app |
+
+### 3D covers
+
+| Property | Requirement |
+| -------- | ----------- |
+| Format | PNG (`.png`) with alpha channel (RGBA) |
+| Content | Rendered perspective box art, transparent background |
+| Source cover | Must be based on a valid default cover already in the collection |
+
+<Warning>
+Do not submit covers that contain watermarks, logos from third-party download sites, or any overlay text not part of the original artwork. Pull requests with watermarked images will be rejected.
+</Warning>
+
+## Naming convention
+
+Every cover file must be named using the game's exact serial number.
+
+| Cover type | Example filename |
+| ---------- | ---------------- |
+| Default | `SLUS-20062.jpg` |
+| 3D | `SLUS-20062.png` |
+
+The serial format is always `PREFIX-NNNNN` — a regional prefix in uppercase, a hyphen, and a numeric code (e.g., `SLES-50330`, `SLPM-65035`, `SCUS-97125`).
+
+<Note>
+The filename serial must match exactly what PCSX2 reports for the game. If the serial is wrong, the emulator will never find the cover. Check the serial on [psxdatacenter.com](https://psxdatacenter.com) or inside PCSX2's game list if you are unsure.
+</Note>
+
+## Approved sources
+
+Only official artwork is accepted. Acceptable sources include:
+
+- The physical game disc itself (photographed or scanned)
+- [pcsx2.net](https://pcsx2.net) game pages
+- [psxdatacenter.com](https://psxdatacenter.com)
+- [gvcover.top](https://gvcover.top)
+- Official publisher or developer sites
+
+Do not pull cover images from fan wikis, unofficial databases, or any site that overlays their own watermark on the image.
+
+## Submission process
+
+<Steps>
+  <Step title="Fork the repository">
+    Fork [xlenore/ps2-covers](https://github.com/xlenore/ps2-covers) on GitHub and clone your fork locally.
+  </Step>
+  <Step title="Find the game's serial number">
+    Look up the serial on [psxdatacenter.com](https://psxdatacenter.com) or check PCSX2's game list. The serial follows the pattern `SLUS-20062`.
+  </Step>
+  <Step title="Obtain a high-quality cover image">
+    Download or scan a clean copy of the cover from an approved source. The image should be full resolution with no overlaid text or watermarks.
+  </Step>
+  <Step title="Resize to 512×736 pixels">
+    Use the provided `update_cover_size.py` tool or resize manually in any image editor. The dimensions must be exact — the emulator expects a fixed size.
+  </Step>
+  <Step title="Name the file correctly">
+    Rename the file to `SERIAL.jpg` (for default covers) or `SERIAL.png` (for 3D covers), using the exact serial from step 2. For example: `SLUS-20062.jpg`.
+  </Step>
+  <Step title="Place the file in the correct directory">
+    - Default covers go in `covers/default/`
+    - 3D covers go in `covers/3d/`
+  </Step>
+  <Step title="Submit a pull request">
+    Commit your file, push to your fork, and open a pull request against `main`. Include the game name and serial in the PR description so it is easy to review.
+  </Step>
+</Steps>
+
+<Tip>
+If you are adding several covers at once, use `save_cover.py` to speed up the workflow. Copy an image to your clipboard, then copy the serial — the tool saves the correctly-sized JPEG automatically. See [Contributor tools](/contributing/tools) for details.
+</Tip>
+
+## Credits
+
+Cover images in this collection are sourced from the community and from the following databases:
+
+- [pcsx2.net](https://pcsx2.net)
+- [psxdatacenter.com](https://psxdatacenter.com)
+- [gvcover.top](https://gvcover.top)
+- imkira3
+- waifu2x

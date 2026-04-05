@@ -1,0 +1,101 @@
+---
+title: 'URL format & access'
+description: 'How to construct direct download URLs for default 2D and 3D PS2 cover art using a game serial number.'
+---
+
+All cover images are served directly from the GitHub repository via `raw.githubusercontent.com`. No API key or authentication is required — every URL is a plain HTTP GET request.
+
+## Base URL patterns
+
+**Default (2D JPEG):**
+
+```text
+https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+```
+
+**3D PNG:**
+
+```text
+https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/${serial}.png
+```
+
+Replace `${serial}` with the exact serial code of the game, including the hyphen (e.g., `SLUS-20062`).
+
+<Note>
+  Serial codes in URLs are **case-sensitive**. The repository stores files in uppercase (e.g., `SLUS-20062.jpg`). Using lowercase or mixed case will produce a 404 response.
+</Note>
+
+## Finding a game's serial number
+
+Every PS2 disc has its serial number printed on the disc label. You can also retrieve it from:
+
+- **PCSX2** — right-click a game in the library and choose **Properties**; the serial is shown in the summary tab.
+- **AetherSX2 / NetherSX2** — tap the game entry and view its properties.
+- **PS2 game databases** — [psxdatacenter.com](https://psxdatacenter.com) and [pcsx2.net](https://pcsx2.net) both index serials.
+
+## Constructing a URL step by step
+
+<Steps>
+  <Step title="Find the serial number">
+    Locate the serial on the disc label, in your emulator's game list, or in a PS2 game database. It will look like `SLUS-20062` or `SLES-51234`.
+  </Step>
+  <Step title="Choose a cover type">
+    Decide whether you want the default 2D JPEG (`.jpg`) or the 3D PNG (`.png`). Use the default cover unless your application specifically needs the 3D version.
+  </Step>
+  <Step title="Build the URL">
+    Insert the serial into the appropriate base URL pattern.
+
+    For a default cover:
+    ```text
+    https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg
+    ```
+
+    For a 3D cover:
+    ```text
+    https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/SLUS-20062.png
+    ```
+  </Step>
+  <Step title="Request the image">
+    Make a standard HTTP GET request to the URL. A successful response returns the image file directly with status `200 OK`.
+  </Step>
+</Steps>
+
+## Example URLs
+
+| Game | Serial | Default cover URL | 3D cover URL |
+|------|--------|-------------------|--------------|
+| US title | `SLUS-20062` | [`/default/SLUS-20062.jpg`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg) | [`/3d/SLUS-20062.png`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/SLUS-20062.png) |
+| EU title | `SLES-51234` | [`/default/SLES-51234.jpg`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLES-51234.jpg) | [`/3d/SLES-51234.png`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/SLES-51234.png) |
+| JP title | `SLPM-66244` | [`/default/SLPM-66244.jpg`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLPM-66244.jpg) | [`/3d/SLPM-66244.png`](https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/SLPM-66244.png) |
+
+## File format differences
+
+| Property | Default (`.jpg`) | 3D (`.png`) |
+|----------|-----------------|-------------|
+| Format | JPEG | PNG |
+| Dimensions | 512 × 736 px | Variable |
+| Transparency | No (RGB) | Yes (RGBA supported) |
+| File size | Smaller | Larger |
+| Best for | Library grids, thumbnails | Box art renders, overlays |
+
+## When a cover is missing
+
+If a cover file does not exist in the repository, the server returns **HTTP 404**. There is no automatic fallback image served from this URL. Your application should handle 404 responses gracefully, for example by:
+
+- Displaying a placeholder image
+- Falling back to the 2D cover if you requested the 3D version
+- Checking [`missing_covers.txt`](https://github.com/xlenore/ps2-covers/blob/main/missing_covers.txt) to confirm the game is a known gap
+
+For 3D covers specifically, many titles use a **generic 3D cover** generated from the 2D source. These return 200 and a valid image; they are not missing — they just haven't received a hand-crafted 3D version yet.
+
+## Using the URL as a template in emulators
+
+<Tip>
+  PCSX2 v1.7.3329 and later support a `${serial}` template variable in the cover downloader URL field. You can paste either base URL pattern directly into the emulator settings and it will substitute the correct serial for each game automatically:
+
+  ```text
+  https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+  ```
+
+  Enable **Use Serial Files Name** in the cover downloader dialog to ensure filenames match the expected pattern.
+</Tip>

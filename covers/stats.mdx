@@ -1,0 +1,87 @@
+---
+title: 'Coverage statistics'
+description: 'Per-prefix availability figures showing how many covers are present relative to the total known game count for each serial series.'
+---
+
+The table below shows current cover availability broken down by serial prefix. Stats are regenerated automatically by the `tools/update_stats.py` script whenever the repository is updated.
+
+<Note>
+  These numbers reflect the **default (2D) cover** collection. A game counted as available has a confirmed JPEG cover at the expected path. Games that are missing a cover are tracked in [`missing_covers.txt`](https://github.com/xlenore/ps2-covers/blob/main/missing_covers.txt) in the repository root — that file lists each serial alongside the game title, making it the best starting point for contributors who want to fill gaps.
+</Note>
+
+## Series with 100% coverage
+
+The following prefixes have complete coverage — every known title in these series has a cover:
+
+`ALCH` · `CPCS` · `DMP` · `FVGK` · `GUST` · `GWS` · `PBGP` · `PDPX` · `PKP2` · `SRPM`
+
+## Major series highlights
+
+- **SLES** (Europe) — 2,920 of 3,073 titles covered at **95.02%**, the largest single series by volume
+- **SLPM** (Japan) — 2,716 of 3,327 titles at **81.64%**, the largest series by total game count
+- **SLPS** (Japan) — 1,335 of 1,476 at **90.45%**
+- **SLUS** (North America) — 1,737 of 1,941 at **89.49%**
+
+## Series needing attention
+
+The following prefixes have very low or zero coverage and are good targets for new contributions:
+
+| Prefix | Available / Total | Coverage |
+|--------|--------------------|----------|
+| `PSXC` | 0 / 4 | 0.00% |
+| `PUPX` | 0 / 1 | 0.00% |
+| `SLUF` | 0 / 1 | 0.00% |
+| `SCED` | 19 / 492 | 3.86% |
+| `SLED` | 5 / 130 | 3.85% |
+| `PCPX` | 6 / 69 | 8.70% |
+
+`SCED` and `SLED` are European demo/promotional discs. `PCPX` and `PAPX` are Japanese promotional and trial discs. Cover art for these promotional releases is genuinely rare and often never commercially published.
+
+## Full coverage table
+
+| Serial prefix | Available / Total | Coverage |
+|---------------|-------------------|----------|
+| ALCH | 16 / 16 | 100.00% |
+| CPCS | 2 / 2 | 100.00% |
+| DMP | 1 / 1 | 100.00% |
+| FVGK | 2 / 2 | 100.00% |
+| GUST | 2 / 2 | 100.00% |
+| GWS | 1 / 1 | 100.00% |
+| PAPX | 18 / 52 | 34.62% |
+| PBGP | 3 / 3 | 100.00% |
+| PBPX | 31 / 47 | 65.96% |
+| PCPX | 6 / 69 | 8.70% |
+| PDPX | 1 / 1 | 100.00% |
+| PKP2 | 1 / 1 | 100.00% |
+| PSXC | 0 / 4 | 0.00% |
+| PUPX | 0 / 1 | 0.00% |
+| SCAJ | 161 / 214 | 75.23% |
+| SCCS | 12 / 20 | 60.00% |
+| SCED | 19 / 492 | 3.86% |
+| SCES | 387 / 485 | 79.79% |
+| SCKA | 79 / 160 | 49.38% |
+| SCPM | 2 / 5 | 40.00% |
+| SCPN | 7 / 9 | 77.78% |
+| SCPS | 248 / 299 | 82.94% |
+| SCUS | 208 / 409 | 50.86% |
+| SLAJ | 44 / 76 | 57.89% |
+| SLED | 5 / 130 | 3.85% |
+| SLES | 2920 / 3073 | 95.02% |
+| SLKA | 211 / 446 | 47.31% |
+| SLPM | 2716 / 3327 | 81.64% |
+| SLPS | 1335 / 1476 | 90.45% |
+| SLUF | 0 / 1 | 0.00% |
+| SLUS | 1737 / 1941 | 89.49% |
+| SRPM | 1 / 1 | 100.00% |
+| TCES | 12 / 14 | 85.71% |
+| TCPS | 20 / 49 | 40.82% |
+| TLES | 7 / 9 | 77.78% |
+
+## Prefix context
+
+The table includes prefixes from several categories:
+
+- **Retail game series** (`SLUS`, `SLES`, `SLPS`, `SLPM`, `SCUS`, `SCES`, `SCPS`, `SCAJ`, `SCKA`, `SLKA`, `SLAJ`) — standard commercial releases; these have the highest absolute cover counts.
+- **Demo and promotional discs** (`SLED`, `SCED`, `PAPX`, `PCPX`, `SCPM`) — official promotional releases with limited cover art availability in the wild.
+- **Utility and system discs** (`PBPX`, `PCPX`, `SCPN`, `PSXC`, `PUPX`) — PlayStation BB Navigator, network adaptors, Linux kits, and PSX DVR update discs; cover art rarely exists for these.
+- **Smaller publisher ranges** (`ALCH`, `CPCS`, `GUST`, `FVGK`, `GWS`, `DMP`, `PBGP`, `PDPX`, `PKP2`, `SRPM`) — niche or single-publisher series, most of which already have 100% coverage due to their small size.

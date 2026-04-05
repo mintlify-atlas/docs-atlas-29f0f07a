@@ -1,0 +1,69 @@
+---
+title: "AetherSX2 Setup"
+description: "Configure cover art in AetherSX2 on Android by manually placing cover images."
+---
+
+AetherSX2 is a PS2 emulator for Android. It displays cover art for games in your library when matching image files are placed in its covers directory.
+
+<Warning>
+  AetherSX2 is no longer actively developed and has been discontinued by its author. It remains widely used, but no new updates or bug fixes are being released. If you are starting fresh, consider an alternative PS2 emulator for Android.
+</Warning>
+
+## How cover art works in AetherSX2
+
+AetherSX2 looks for cover images in a specific directory on your device's storage. Each image must be named after the game's serial code — for example, `SLUS-20062.jpg`. When AetherSX2 finds a matching file, it displays that image in the game grid.
+
+## Manual cover placement
+
+<Steps>
+  <Step title="Find your game's serial">
+    The serial is displayed in the game's properties inside AetherSX2, or it appears in the ISO filename. Serials follow the format `SLUS-20062`, `SLES-51234`, `SLPM-66244`, `SCUS-97268`, and so on.
+
+    If you are unsure of a game's serial, open it in AetherSX2 and check **Game Properties**.
+  </Step>
+  <Step title="Download the cover">
+    Download the cover image from this repository using the serial. Replace `${serial}` with your game's actual serial:
+
+    ```text
+    https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+    ```
+
+    For example, for `SLUS-20062`:
+
+    ```text
+    https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg
+    ```
+
+    You can download this directly in a mobile browser or transfer it from a PC.
+  </Step>
+  <Step title="Place the file in the AetherSX2 covers directory">
+    Copy the downloaded file to the AetherSX2 covers folder on your device:
+
+    ```text
+    /storage/emulated/0/AetherSX2/covers/
+    ```
+
+    <Note>
+      The exact path may vary depending on your device and Android version. If the `covers/` folder does not exist, create it manually inside the `AetherSX2/` directory.
+    </Note>
+  </Step>
+  <Step title="Name the file correctly">
+    The filename must match the serial exactly, including capitalisation and the hyphen. Use `.jpg` for default covers.
+
+    Correct: `SLUS-20062.jpg`  
+    Incorrect: `slus-20062.jpg`, `SLUS20062.jpg`, `SLUS-20062.png`
+  </Step>
+  <Step title="Refresh your library">
+    Return to the AetherSX2 game grid. The cover art should now appear for the matching game. If it does not, try scrolling or restarting AetherSX2.
+  </Step>
+</Steps>
+
+## Bulk downloading with PSCoverDL
+
+Downloading covers one by one is impractical for large libraries. PSCoverDL is a small desktop tool built for this repository that downloads PS1 and PS2 covers in bulk for DuckStation and PCSX2 — and the downloaded files can also be transferred to AetherSX2.
+
+<Tip>
+  Use [PSCoverDL](https://github.com/xlenore/pscoverdl) on a PC to download covers for your full game library at once, then transfer the image files to your Android device's AetherSX2 covers folder.
+</Tip>
+
+PSCoverDL reads your game list and fetches every matching cover from this repository automatically, saving you the manual step of constructing individual URLs.

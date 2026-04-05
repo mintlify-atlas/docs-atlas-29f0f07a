@@ -1,0 +1,79 @@
+---
+title: 'Cover collection overview'
+description: 'Understand the two cover formats, how covers are named using game serial numbers, and what image specifications apply.'
+---
+
+The ps2-covers repository provides two types of cover art for every PS2 title: a standard 2D cover and a rendered 3D box art version. Both types are indexed by the game's serial number, which encodes the release region.
+
+## Cover types
+
+<CardGroup cols={2}>
+  <Card title="Default (2D)" icon="image">
+    Flat front-cover scans in JPEG format. Sized to **512×736 px**. These are the most widely available and are used by PCSX2's built-in cover downloader.
+  </Card>
+  <Card title="3D box art" icon="box">
+    Rendered three-dimensional box art in PNG format. Where a hand-crafted 3D cover does not exist, a generic one is automatically generated from the 2D source image.
+  </Card>
+</CardGroup>
+
+<Note>
+  Generic 3D covers are auto-generated from the corresponding 2D JPEG when no custom 3D version has been contributed. They are listed in `generic_3d_cover_list.txt` in the repository root. If you have a better 3D cover for any of those titles, contributions are welcome.
+</Note>
+
+## Serial-based naming
+
+Every cover file is named after the game's **product serial number** — the unique identifier printed on the disc label and used internally by every major PS2 emulator.
+
+The serial format is:
+
+```text
+PREFIX-NNNNN
+```
+
+Where `PREFIX` is a 4-letter regional code and `NNNNN` is a numeric identifier (typically 5 digits). For example: `SLUS-20062`, `SLES-51234`, `SLPM-66244`.
+
+## Regional serial prefixes
+
+The prefix identifies both the publisher category and the territory in which the game was released.
+
+| Prefix | Region | Publisher |
+|--------|--------|-----------|
+| `SLUS` | North America | Third-party publishers |
+| `SLES` | Europe (multi-region) | Third-party publishers |
+| `SLED` | Europe (demo / promotional) | Third-party publishers |
+| `SLPS` | Japan | Third-party publishers |
+| `SLPM` | Japan | Third-party publishers |
+| `SLAJ` | Asia (general) | Third-party publishers |
+| `SLKA` | Korea | Third-party publishers |
+| `SLUF` | North America | Disc utility |
+| `SCUS` | North America | Sony Computer Entertainment |
+| `SCES` | Europe | Sony Computer Entertainment |
+| `SCED` | Europe (demo / promotional) | Sony Computer Entertainment |
+| `SCPS` | Japan | Sony Computer Entertainment |
+| `SCPM` | Japan (promotional) | Sony Computer Entertainment |
+| `SCPN` | Japan (network / BB) | Sony Computer Entertainment |
+| `SCAJ` | Japan (Asia) | Sony Computer Entertainment |
+| `SCCS` | China / Asia | Sony Computer Entertainment |
+| `SCKA` | Korea | Sony Computer Entertainment |
+| `TCES` | Europe | Third-party (TCES range) |
+| `TCPS` | Japan | Third-party (TCPS range) |
+| `TLES` | Europe | Third-party (TLES range) |
+| `ALCH` | Japan | Alchemist |
+| `CPCS` | Japan | Capcom |
+| `GUST` | Japan | Gust |
+| `PAPX` | Japan | Promotional / trial |
+| `PBPX` | Japan | PlayStation BB / utility |
+| `PCPX` | Japan | PlayStation promotional |
+| `PSXC` | Japan | PSX (DVR console) |
+| Others | Various | Publisher-specific ranges |
+
+## Image specifications
+
+| Property | Default (2D) | 3D |
+|----------|--------------|----|
+| Format | JPEG (`.jpg`) | PNG (`.png`) |
+| Dimensions | 512 × 736 px | Variable |
+| Quality | 95 (JPEG), optimised | Lossless PNG, optimised |
+| Colour mode | RGB | RGBA (transparency supported) |
+
+Default covers are normalised to 512×736 px using the `update_cover_size.py` tool, which applies LANCZOS resampling and centre-crop fitting when the source dimensions differ. Images already below the target resolution are left unchanged.

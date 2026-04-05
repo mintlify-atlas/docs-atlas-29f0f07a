@@ -1,0 +1,89 @@
+---
+title: "PCSX2 Setup"
+description: "Configure cover art in PCSX2 using the built-in Cover Downloader."
+---
+
+PCSX2 v1.7.3329 introduced a built-in Cover Downloader that fetches cover images directly from a URL template. Point it at this repository to automatically populate cover art for your entire game library.
+
+## Requirements
+
+- PCSX2 **v1.7.3329 or later** — earlier versions do not include the Cover Downloader
+
+If you are on an older version, update via the [PCSX2 downloads page](https://pcsx2.net/downloads/) before continuing.
+
+## Cover Downloader setup
+
+<Steps>
+  <Step title="Update PCSX2">
+    Download and install PCSX2 v1.7.3329 or later. You can find the latest stable and nightly builds on the [PCSX2 website](https://pcsx2.net/downloads/).
+  </Step>
+  <Step title="Open the Cover Downloader">
+    In PCSX2, go to **Tools → Cover Downloader**.
+  </Step>
+  <Step title="Enter the cover URL">
+    Paste the URL for the cover format you want into the URL field.
+
+    <Tabs>
+      <Tab title="Default covers (2D)">
+        Standard 2D JPEG covers — the recommended choice for most users.
+
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+        ```
+      </Tab>
+      <Tab title="3D covers">
+        Rendered perspective box art in PNG format.
+
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/${serial}.png
+        ```
+
+        <Tip>
+          3D covers give your library a rendered box-art look. Not every title has a 3D cover — if a game is missing one, consider falling back to the default 2D URL.
+        </Tip>
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Enable serial file names">
+    Check the **Use Serial Files Name** option.
+
+    <Note>
+      This option is required. Without it, PCSX2 will not match the downloaded filenames to your games. The repository names every cover file by its serial (e.g. `SLUS-20062.jpg`), so PCSX2 must use serials when requesting and saving covers.
+    </Note>
+  </Step>
+  <Step title="Start the download">
+    Click **Start**. PCSX2 will iterate through your game library, request each cover by serial, and save the images to its covers folder.
+  </Step>
+</Steps>
+
+## Manual cover placement
+
+If you prefer to place covers manually — or if the Cover Downloader misses a title — you can copy JPEG files directly into PCSX2's covers directory.
+
+### Find the covers folder
+
+The covers folder location depends on your operating system:
+
+| Platform | Default path |
+|----------|-------------|
+| Windows  | `%APPDATA%\PCSX2\covers\` |
+| Linux    | `~/.config/PCSX2/covers/` |
+| macOS    | `~/Library/Application Support/PCSX2/covers/` |
+
+<Note>
+  If you installed PCSX2 in portable mode, the covers folder is located inside the PCSX2 installation directory at `covers\`.
+</Note>
+
+### Download and place the file
+
+1. Identify the serial for your game (visible in **Properties → Disc Info** in PCSX2, or in the game list). Serials follow the format `SLUS-20062`, `SLES-51234`, `SLPM-66244`, etc.
+2. Download the cover:
+   ```text
+   https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+   ```
+   Replace `${serial}` with your game's actual serial, for example:
+   ```text
+   https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg
+   ```
+3. Save the file to the covers folder with the filename matching the serial exactly, including the correct extension — `SLUS-20062.jpg` for default covers or `SLUS-20062.png` for 3D covers.
+4. Restart PCSX2 or refresh the game list. The cover will appear for the matching title.

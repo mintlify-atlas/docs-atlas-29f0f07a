@@ -1,97 +1,46 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "PS2 Covers"
+description: "A community-maintained collection of PS2 cover art for PCSX2, AetherSX2, RetroArch, and more."
 ---
 
-## Setting up
+PS2 Covers is an open-source repository of PlayStation 2 game cover images — both standard 2D covers and rendered 3D box art. Covers are served directly via GitHub raw URLs and are ready to use in any PS2 emulator that supports custom cover art.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get PS2 covers working in your emulator in minutes
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="PCSX2 Setup" icon="gamepad" href="/setup/pcsx2">
+    Configure the built-in cover downloader in PCSX2
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Cover Collection" icon="images" href="/covers/overview">
+    Browse cover formats, serial naming, and availability stats
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Contributing" icon="code-pull-request" href="/contributing/guidelines">
+    Help grow the collection by submitting new covers
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What's included
 
-Everything you need to create world-class documentation.
+The collection provides two cover formats served from GitHub:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **Default covers** — Standard 2D JPEG covers at 512×736 pixels, named by game serial (e.g. `SLUS-20062.jpg`)
+- **3D covers** — Rendered perspective box art in PNG format, named by the same serial convention
 
-## Need inspiration?
+Covers span thousands of titles across all PS2 regions — NTSC-U, PAL, NTSC-J, NTSC-K, and more — with over 10,000 images and counting.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Find your emulator">
+    Choose your PS2 emulator — PCSX2, AetherSX2, RetroArch, or DuckStation — and follow its setup guide.
+  </Step>
+  <Step title="Point it to the repository">
+    Use the GitHub raw URL with your game's serial code. The emulator fetches the matching cover automatically.
+  </Step>
+  <Step title="Enjoy cover art">
+    Your game library displays box art for every matched title.
+  </Step>
+</Steps>
+
+<Note>
+  PCSX2 v1.7.3329 and later includes a built-in Cover Downloader. Point it at this repository's URL to automatically download covers for your entire library.
+</Note>

@@ -1,0 +1,113 @@
+---
+title: "RetroArch Setup"
+description: "Configure PS2 cover art in RetroArch using the Online Updater or manual file placement."
+---
+
+RetroArch displays cover art through its thumbnail system. Thumbnails are stored per-system in a `thumbnails/` directory and are matched to games by their display name — not by serial. There are two ways to get PS2 cover art into RetroArch: using the built-in Online Updater, or placing files manually from this repository.
+
+<Tabs>
+  <Tab title="Online Updater (recommended)">
+    ## Online Updater
+
+    RetroArch includes a Thumbnail Updater that downloads cover art from the [Libretro thumbnail repository](https://github.com/libretro-thumbnails/libretro-thumbnails) automatically. This is the easiest approach and requires no manual file handling.
+
+    <Steps>
+      <Step title="Open the Online Updater">
+        In RetroArch, go to **Main Menu → Online Updater → Thumbnail Updater**.
+      </Step>
+      <Step title="Select Sony - PlayStation 2">
+        Scroll to **Sony - PlayStation 2** and select it.
+      </Step>
+      <Step title="Download thumbnails">
+        RetroArch will download the full thumbnail pack for the PlayStation 2 system. This may take several minutes depending on your connection.
+      </Step>
+      <Step title="Verify in your library">
+        Return to your game list. Thumbnails should now appear for any game whose display name matches an entry in the Libretro thumbnail database.
+      </Step>
+    </Steps>
+
+    <Note>
+      The Online Updater pulls from the Libretro thumbnail database, which is separate from this repository. Coverage may be incomplete for regional or less common titles. If a game is missing art after the update, use the manual placement method to add covers from this repository.
+    </Note>
+  </Tab>
+  <Tab title="Manual placement">
+    ## Manual cover placement
+
+    You can place cover images from this repository directly into RetroArch's thumbnails directory. This method works for any game, including titles not covered by the Online Updater.
+
+    <Note>
+      RetroArch matches thumbnails by **game display name**, not by serial code. The filename you use must match the name RetroArch shows in your playlist — not the serial like `SLUS-20062`. You may need to check your playlist to find the exact display name for each game.
+    </Note>
+
+    <Steps>
+      <Step title="Find your game's serial">
+        Identify the PS2 serial for the game you want cover art for. Serials follow the format `SLUS-20062`, `SLES-51234`, `SLPM-66244`, `SCUS-97268`, etc. The serial is usually visible in the ISO filename or in the disc properties.
+      </Step>
+      <Step title="Download the cover from this repository">
+        Download the cover image using the serial:
+
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+        ```
+
+        For example:
+
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg
+        ```
+      </Step>
+      <Step title="Find the RetroArch thumbnails directory">
+        Locate the RetroArch thumbnails folder on your system:
+
+        | Platform | Default path |
+        |----------|-------------|
+        | Windows  | `%APPDATA%\RetroArch\thumbnails\` |
+        | Linux    | `~/.config/retroarch/thumbnails/` |
+        | macOS    | `~/Library/Application Support/RetroArch/thumbnails/` |
+        | Android  | `/storage/emulated/0/RetroArch/thumbnails/` |
+
+        Inside `thumbnails/`, navigate to (or create) the directory:
+
+        ```text
+        Sony - PlayStation 2/Named_Boxarts/
+        ```
+      </Step>
+      <Step title="Rename and place the file">
+        Rename the downloaded file from its serial name to the game's display name as it appears in your RetroArch playlist. For example, if RetroArch shows the game as `God of War`, name the file:
+
+        ```text
+        God of War.jpg
+        ```
+
+        Place the renamed file in:
+
+        ```text
+        thumbnails/Sony - PlayStation 2/Named_Boxarts/
+        ```
+      </Step>
+      <Step title="Restart RetroArch or refresh thumbnails">
+        Restart RetroArch or navigate to your game list. The cover should now appear for the matching title.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Thumbnail types in RetroArch
+
+RetroArch supports three thumbnail categories, each stored in a different subfolder:
+
+| Folder | Purpose |
+|--------|---------|
+| `Named_Boxarts/` | Box art / cover images (use this for PS2 covers) |
+| `Named_Snaps/` | In-game screenshots |
+| `Named_Titles/` | Title screen screenshots |
+
+Images from this repository are box art and should go in `Named_Boxarts/`.
+
+## Naming mismatch between serials and display names
+
+The most common issue when placing covers manually is a mismatch between the serial-based filename from this repository and the display name RetroArch expects.
+
+This repository names every file by serial — `SLUS-20062.jpg`. RetroArch names thumbnails by the game's title from the No-Intro or Redump database — `Grand Theft Auto - Vice City.jpg`. You must rename each file to match your playlist entry.
+
+To find the correct name, check your RetroArch playlist file (`.lpl`) in the `playlists/` directory. Each entry contains the label RetroArch uses for that game, and that label is the filename you need.

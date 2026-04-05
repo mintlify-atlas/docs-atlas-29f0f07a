@@ -1,0 +1,89 @@
+---
+title: "Missing covers"
+description: "Find PS2 games that need cover art and contribute to the collection."
+---
+
+`missing_covers.txt` is an auto-generated list of every game in PCSX2's database that does not yet have a cover in this collection. It is the fastest way to find where your contribution will have the most impact.
+
+## File format
+
+Each line lists one missing cover in the format:
+
+```text
+SERIAL  ---  Game Name
+```
+
+For example:
+
+```text
+PAPX-90020  ---  Koukaku Kidoutai - Stand Alone Complex [Trial]
+PAPX-90204  ---  TVDJ [Trial]
+PAPX-90205  ---  Dark Cloud MovieDisk [Trial]
+PAPX-90206  ---  Blood the Last Vampire Trailer Disc [Trial]
+PAPX-90207  ---  Gran Turismo 3 - A-Spec - Autobacs Gentei Replay Theater
+PAPX-90211  ---  Extermination [Trial]
+PAPX-90212  ---  Boku to Maou [Trial]
+PAPX-90213  ---  Phase Paradox
+PAPX-90220  ---  Surveillance - Kanshisha [Trial]
+PAPX-90224  ---  Sidewinder F [Trial]
+```
+
+The serial on the left is the exact filename to use when you submit a cover. The game name on the right is sourced from `GameIndex.yaml` (PCSX2's game database).
+
+## Series needing the most help
+
+Some serial prefixes have very low coverage and would benefit most from new contributions:
+
+| Serial prefix | Coverage | Available / Total |
+| ------------- | -------- | ----------------- |
+| SLED | 3.85% | 5 / 130 |
+| SCED | 3.86% | 19 / 492 |
+| PCPX | 8.70% | 6 / 69 |
+| PSXC | 0.00% | 0 / 4 |
+| PUPX | 0.00% | 0 / 1 |
+
+SLED and SCED are PAL European demo and promo discs. PCPX, PSXC, and PUPX are Japanese promo and test discs. These are rare titles and high-quality cover art can be difficult to find, but any contribution helps.
+
+<Tip>
+If you are new to contributing, start with a series you recognize. Popular NTSC-U series like SLUS (89.49%) or European retail SLES (95.02%) still have hundreds of gaps — but you are more likely to know the games and find cover art quickly. Alternatively, pick a series at 100% coverage and verify its quality rather than just its existence.
+</Tip>
+
+## Where to find cover images
+
+| Source | Notes |
+| ------ | ----- |
+| [pcsx2.net](https://pcsx2.net) | Game pages often include cover scans |
+| [psxdatacenter.com](https://psxdatacenter.com) | Comprehensive serial database with cover images |
+| [gvcover.top](https://gvcover.top) | Large cover image database |
+
+Only use covers from these sources or equivalent official sources. Do not submit images with watermarks.
+
+## How to contribute a missing cover
+
+<Steps>
+  <Step title="Open missing_covers.txt">
+    Download or view [`missing_covers.txt`](https://github.com/xlenore/ps2-covers/blob/main/missing_covers.txt) and scan the list for a game you recognize or can find cover art for.
+  </Step>
+  <Step title="Find a high-quality cover image">
+    Search for the game by name on [pcsx2.net](https://pcsx2.net), [psxdatacenter.com](https://psxdatacenter.com), or [gvcover.top](https://gvcover.top). Make sure the image is clean — no watermarks, no third-party overlays.
+  </Step>
+  <Step title="Submit the cover">
+    Follow the [contributing guidelines](/contributing/guidelines) to resize, name, and submit the cover via a pull request. The serial on the left side of the `missing_covers.txt` entry is the exact filename to use.
+  </Step>
+</Steps>
+
+## Regenerating the list
+
+`missing_covers.txt` is not updated automatically. After covers are merged, a maintainer runs `update_stats.py` to regenerate both the stats table and the missing covers list.
+
+```bash
+python tools/update_stats.py
+```
+
+The tool reads `tools/GameIndex.yaml` and `covers/default/`, computes which serials have no matching file, and writes a fresh `missing_covers.txt`. The stats table it prints to stdout is pasted into `README.md`.
+
+If you notice the file is out of date — for example, it still lists a serial you know has been merged — you can run the tool yourself against your local clone and open a PR updating the file.
+
+<Note>
+If you are contributing 3D covers, check `generic_3d_cover_list.txt` in the repository root. This file lists serials that only have a generic (auto-generated) 3D cover — meaning a hand-crafted 3D version would be a welcome improvement. Any serial on that list is a valid 3D cover contribution target.
+</Note>

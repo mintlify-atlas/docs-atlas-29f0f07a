@@ -1,80 +1,117 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get PS2 cover art working in your emulator in a few steps."
 ---
 
-## Get started in three steps
+This guide covers the fastest path to getting cover art in your PS2 emulator. PCSX2 has a built-in cover downloader that handles everything automatically. For other emulators, you can download covers manually or use PSCoverDL.
 
-Get your documentation site running locally and make your first customization.
+<Note>
+  The PCSX2 built-in cover downloader requires **v1.7.3329 or later**. Check **Help → About** in PCSX2 to confirm your version before following the PCSX2 steps.
+</Note>
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Find your game serials">
+    Open your emulator and look at your game list. Each game entry shows a disc serial — a code like `SLUS-20062` or `SLES-51234`. This serial is how the repository identifies each cover.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    You do not need to look these up manually. PCSX2 and AetherSX2 read the serial directly from your disc image and use it to fetch the cover automatically.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Choose a cover format">
+    The repository provides two formats. Decide which you want before configuring your emulator.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    | Format | URL pattern | File type | Dimensions |
+    |---|---|---|---|
+    | Default (2D) | `.../covers/default/${serial}.jpg` | JPEG | 512×736 px |
+    | 3D | `.../covers/3d/${serial}.png` | PNG | varies |
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    **Default covers** have broader availability and are the recommended starting point.
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Configure your emulator">
+    Follow the steps for your emulator below.
 
-### Step 3: Go live
+    <Tabs>
+      <Tab title="PCSX2">
+        1. Open PCSX2.
+        2. Go to **Tools → Cover Downloader**.
+        3. Paste one of the following URLs into the URL field:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+        **For default (2D) covers:**
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+        ```
+
+        **For 3D covers:**
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/${serial}.png
+        ```
+
+        4. Check **Use Serial Files Name**.
+        5. Click **Start**.
+
+        PCSX2 will fetch covers for every game in your library and save them locally. Your game grid will populate with cover art once the download completes.
+      </Tab>
+
+      <Tab title="AetherSX2">
+        AetherSX2 on Android does not have a built-in cover downloader, but you can place cover images manually in the correct folder.
+
+        1. On your Android device, create a folder for covers (e.g., `/storage/emulated/0/AetherSX2/covers/`).
+        2. Download the cover image for each game using the URL pattern:
+
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+        ```
+
+        Replace `${serial}` with your game's actual serial (e.g., `SLUS-20062`).
+
+        3. Place the downloaded `.jpg` file in the AetherSX2 covers folder on your device.
+        4. Return to the AetherSX2 game grid — the cover will appear for the matched title.
+
+        See the [AetherSX2 setup guide](/setup/aethersx2) for full details including the covers folder path.
+      </Tab>
+
+      <Tab title="Manual download">
+        You can download any cover directly by constructing its URL from the serial.
+
+        **Default cover:**
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/SLUS-20062.jpg
+        ```
+
+        **3D cover:**
+        ```text
+        https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/SLUS-20062.png
+        ```
+
+        Open the URL in a browser to view or download the image. Replace `SLUS-20062` with your game's serial.
+
+        Place the downloaded file in the covers folder your emulator expects, using the serial as the filename.
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Verify covers are loading">
+    Return to your emulator's game library. Covers should appear next to each matched game title. If a cover is missing, the game's serial may not yet be in the collection — check the [cover stats](/covers/stats) page or [contribute a missing cover](/contributing/missing-covers).
+  </Step>
+</Steps>
+
+<Tip>
+  To download covers for an entire library at once, use [PSCoverDL](https://github.com/xlenore/pscoverdl) — a companion desktop app that bulk-downloads PS1 and PS2 covers from this repository for PCSX2 and DuckStation.
+</Tip>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="PCSX2 setup" icon="gamepad" href="/setup/pcsx2">
+    Full walkthrough for PCSX2 including screenshots and troubleshooting.
+  </Card>
+  <Card title="AetherSX2 setup" icon="mobile" href="/setup/aethersx2">
+    Step-by-step guide for Android with AetherSX2.
+  </Card>
+  <Card title="RetroArch setup" icon="circle-play" href="/setup/retroarch">
+    Configure thumbnails through RetroArch's online updater.
+  </Card>
+  <Card title="Cover collection" icon="images" href="/covers/overview">
+    Learn about serial formats, regional prefixes, and available titles.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

@@ -1,0 +1,80 @@
+---
+title: "Introduction"
+description: "A community-maintained collection of PS2 cover art for use with PCSX2, AetherSX2, RetroArch, DuckStation, and more."
+---
+
+PS2 Covers is an open-source GitHub repository containing PlayStation 2 game cover images contributed by the community. Covers are served directly via GitHub raw URLs — no API key, no account, no rate limit. Any emulator or application that can fetch an image over HTTP can use this collection.
+
+## Cover formats
+
+The repository provides two formats for every title where available.
+
+**Default (2D)**
+
+Standard front-cover JPEG images at 512×736 pixels. These match the dimensions expected by most PS2 emulators and look correct in both grid and list library views.
+
+```
+https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/${serial}.jpg
+```
+
+**3D**
+
+Rendered perspective box art in PNG format. These give your library a physical shelf-like appearance.
+
+```
+https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/3d/${serial}.png
+```
+
+<Info>
+  Not every title has both formats. The default 2D collection has broader coverage. See the [cover stats](/covers/stats) page for a breakdown by serial prefix.
+</Info>
+
+## Serial-based naming
+
+Every cover file is named after its game's disc serial code. PS2 serials follow a consistent pattern:
+
+```
+SLUS-20062   # North America (NTSC-U)
+SLES-51234   # Europe (PAL)
+SLPM-66244   # Japan (NTSC-J)
+SLKA-25047   # Korea (NTSC-K)
+SCUS-97268   # Sony Computer Entertainment America
+```
+
+The serial is printed on the disc itself and displayed by all major PS2 emulators in the game list. When an emulator looks up a cover, it uses this serial to construct the URL — so the naming is exact and unambiguous.
+
+<Note>
+  Serials are case-sensitive. Always use uppercase letters and include the hyphen, exactly as the emulator reports the serial (e.g., `SLUS-20062`, not `slus20062`).
+</Note>
+
+## Supported emulators
+
+The collection works with any software that can fetch images via URL. The following emulators have been tested and have documented setup paths.
+
+| Emulator | Platform | Cover support |
+|---|---|---|
+| PCSX2 | Windows, Linux, macOS | Built-in cover downloader (v1.7.3329+) |
+| AetherSX2 | Android | Manual URL configuration |
+| RetroArch | Cross-platform | Thumbnail pack or online updater |
+| DuckStation | Windows, Linux, macOS, Android | Cover folder or PSCoverDL |
+
+## PSCoverDL
+
+[PSCoverDL](https://github.com/xlenore/pscoverdl) is a companion desktop application for bulk-downloading PS1 and PS2 covers from this repository. It is useful when you want to download covers for your entire library at once without configuring each emulator individually, or when your emulator does not have a built-in cover downloader.
+
+## Emulator setup guides
+
+<CardGroup cols={2}>
+  <Card title="PCSX2" icon="gamepad" href="/setup/pcsx2">
+    Configure the built-in cover downloader in PCSX2 v1.7.3329 or later.
+  </Card>
+  <Card title="AetherSX2" icon="mobile" href="/setup/aethersx2">
+    Set up cover art on Android with AetherSX2.
+  </Card>
+  <Card title="RetroArch" icon="circle-play" href="/setup/retroarch">
+    Download thumbnails through RetroArch's online updater.
+  </Card>
+  <Card title="Cover collection" icon="images" href="/covers/overview">
+    Browse cover formats, serial naming, and availability stats.
+  </Card>
+</CardGroup>
